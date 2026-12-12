@@ -66,7 +66,7 @@
       <div class="logo">UP</div>
       <div>
         <h1>Ultimate Pro — محرك العملاء المحتملين</h1>
-        <div class="sub">نسخة حيّة تعمل الآن على مصادر عامة · <span id="channels">{{ channels|length }}</span> قناة تليجرام + <span id="feeds">{{ keywords|length }}</span> خلاصة RSS</div>
+        <div class="sub">نسخة حيّة تعمل الآن على مصادر عامة · <span>{{ listings|length }}</span> لوحة مشاريع + <span id="feeds">{{ feeds|length }}</span> خلاصة مشاريع + <span id="channels">{{ channels|length }}</span> قناة تليجرام</div>
       </div>
     </div>
     <div class="live"><span class="dot"></span><span>يعمل الآن</span></div>
@@ -120,7 +120,7 @@
   </div>
 
   <div class="foot">
-    <div>المصادر العامة المستخدمة: معاينة قنوات تليجرام العامة (t.me/s) وخلاصات RSS لتنبيهات جوجل. لا حسابات ولا مفاتيح ولا جلسات.</div>
+    <div>المصادر العامة المستخدمة: صفحات وخلاصات المشاريع (مستقل، Freelancer) ومعاينة قنوات تليجرام العامة (t.me/s). لا حسابات ولا مفاتيح ولا جلسات. الأخبار والمقالات والوظائف وإعلانات البائعين مستبعدة.</div>
     <div>الكلمات المفتاحية المفحوصة: {% for k in keywords %}<span class="tag">{{ k }}</span>{% endfor %}</div>
     <div>التحديث تلقائي كل {{ interval }} دقائق · الصفحة تحدّث نفسها كل 20 ثانية.</div>
   </div>
