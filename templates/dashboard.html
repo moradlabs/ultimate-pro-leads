@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ultimate Pro — محرك العملاء المحتملين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1f33; --navy2:#102a44; --card:#ffffff; --ink:#12263a; --muted:#6b7c93;
+    --line:#e3e9f0; --gold:#c9a227; --teal:#0f8b8d; --green:#12805c; --red:#b3261e;
+    --bg:#f4f7fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+  a{color:inherit}
+  .top{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 60%,#163a5c 100%);color:#fff;padding:22px 26px 18px}
+  .top .row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#f0d97a);color:#0b1f33;display:grid;place-items:center;font-weight:900;font-size:20px}
+  h1{font-size:20px;margin:0;font-weight:900;letter-spacing:.2px}
+  .sub{font-size:12.5px;color:#a9c0d6;margin-top:2px}
+  .live{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;font-size:13px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#38d39f;box-shadow:0 0 0 0 rgba(56,211,159,.7);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(56,211,159,.6)}70%{box-shadow:0 0 0 10px rgba(56,211,159,0)}100%{box-shadow:0 0 0 0 rgba(56,211,159,0)}}
+  .wrap{padding:18px 26px 40px;max-width:1400px;margin:0 auto}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat .k{font-size:12px;color:var(--muted);margin-bottom:6px}
+  .stat .v{font-size:24px;font-weight:900}
+  .stat .v small{font-size:12px;font-weight:600;color:var(--muted)}
+  .bar{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .bar input,.bar select{font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);min-width:120px}
+  .bar input[type=search]{min-width:240px}
+  .btn{margin-inline-start:auto;background:var(--green);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+  .btn:hover{filter:brightness(1.07)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  thead th{background:#eef3f9;color:#38506a;font-size:12.5px;font-weight:700;padding:11px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  tbody td{padding:11px 10px;font-size:13px;border-bottom:1px solid #f0f4f8;vertical-align:top}
+  tbody tr:hover{background:#fbfdff}
+  .txt{max-width:520px;line-height:1.65;white-space:pre-wrap}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .c1{background:#e8f1fd;color:#1d4f91}.c2{background:#eaf7f1;color:#0f6b4f}.c3{background:#fdf3e3;color:#8a5a00}
+  .c4{background:#f3ecfb;color:#5b2e91}.c5{background:#fdeaea;color:#a12a22}.c6{background:#eef1f4;color:#44586c}
+  .p-high{background:#fde8e6;color:#b3261e}.p-mid{background:#fff4de;color:#8a5a00}.p-low{background:#eef1f4;color:#5b6b7c}
+  .src{font-size:12px;color:var(--muted)}
+  .link{color:#1d4f91;text-decoration:none;font-weight:600;font-size:12.5px}
+  .link:hover{text-decoration:underline}
+  select.st{font-family:inherit;font-size:12px;padding:5px 8px;border-radius:8px;border:1px solid var(--line);background:#fff}
+  .runs{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .runs h2{margin:0 0 10px;font-size:14px}
+  .runrow{display:grid;grid-template-columns:150px repeat(4,1fr);gap:8px;font-size:12.5px;padding:6px 0;border-bottom:1px dashed #eef2f6;color:#42586d}
+  .runrow b{color:var(--ink)}
+  .foot{margin-top:18px;font-size:11.5px;color:var(--muted);line-height:1.8}
+  .tag{display:inline-block;background:#eef3f9;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;margin:2px 2px 0 0;color:#3c5470}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:13.5px}
+  @media(max-width:820px){.txt{max-width:260px}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="row">
+    <div class="brand">
+      <div class="logo">UP</div>
+      <div>
+        <h1>Ultimate Pro — محرك العملاء المحتملين</h1>
+        <div class="sub">نسخة حيّة تعمل الآن على مصادر عامة · <span id="channels">{{ channels|length }}</span> قناة تليجرام + <span id="feeds">{{ keywords|length }}</span> خلاصة RSS</div>
+      </div>
+    </div>
+    <div class="live"><span class="dot"></span><span>يعمل الآن</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="k">آخر دورة فحص</div><div class="v" id="lastRun">—</div></div>
+    <div class="stat"><div class="k">الدورة القادمة بعد</div><div class="v" id="nextRun">—</div></div>
+    <div class="stat"><div class="k">إجمالي العملاء المحتملين</div><div class="v" id="total">0</div></div>
+    <div class="stat"><div class="k">أُضيفوا اليوم</div><div class="v" id="today">0</div></div>
+    <div class="stat"><div class="k">دورات مكتملة</div><div class="v" id="runs">0</div></div>
+    <div class="stat"><div class="k">حالة المحرك</div><div class="v" id="engine" style="font-size:16px">جاهز</div></div>
+  </div>
+
+  <div class="bar">
+    <input type="search" id="q" placeholder="ابحث في نص الطلب أو المنصة…">
+    <select id="fcat"><option value="">كل التصنيفات</option></select>
+    <select id="fint"><option value="">كل أنواع الإشارة</option>
+      <option>طلب مباشر</option><option>إشارة سوق</option><option>عرض بائع</option>
+    </select>
+    <select id="fst"><option value="">كل حالات المتابعة</option>
+      {% for s in statuses %}<option>{{ s }}</option>{% endfor %}
+    </select>
+    <a class="btn" href="export.xlsx" id="xlsx">⬇ تصدير Excel</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:38px">#</th>
+        <th style="width:150px">المنصة</th>
+        <th>نص الطلب</th>
+        <th style="width:120px">التصنيف</th>
+        <th style="width:104px">نوع الإشارة</th>
+        <th style="width:70px">الأولوية</th>
+        <th style="width:92px">الرابط</th>
+        <th style="width:96px">وقت الرصد</th>
+        <th style="width:140px">حالة المتابعة</th>
+      </tr>
+    </thead>
+    <tbody id="rows">
+      <tr><td colspan="9" class="empty">جارٍ تحميل النتائج من المحرك…</td></tr>
+    </tbody>
+  </table>
+
+  <div class="runs">
+    <h2>سجل الدورات — دليل أن المحرك شغّال</h2>
+    <div id="runlog"><div class="empty">لا توجد دورات بعد</div></div>
+  </div>
+
+  <div class="foot">
+    <div>المصادر العامة المستخدمة: معاينة قنوات تليجرام العامة (t.me/s) وخلاصات RSS لتنبيهات جوجل. لا حسابات ولا مفاتيح ولا جلسات.</div>
+    <div>الكلمات المفتاحية المفحوصة: {% for k in keywords %}<span class="tag">{{ k }}</span>{% endfor %}</div>
+    <div>التحديث تلقائي كل {{ interval }} دقائق · الصفحة تحدّث نفسها كل 20 ثانية.</div>
+  </div>
+</div>
+
+<script>
+const STATUSES = {{ statuses|tojson }};
+let LEADS = [];
+
+function catClass(c){const m={'برامج محاسبية':'c1','مخزون ومستودعات':'c2','حاويات وشحن':'c3','مطاعم ونقاط بيع':'c4','ورش وصيانة':'c5','توريد أجهزة':'c6'};return m[c]||'c6';}
+function prClass(p){return p>=6?'p-high':(p>=3?'p-mid':'p-low');}
+function ago(min){if(min===null||min===undefined)return '—';if(min<1)return 'الآن';if(min<60)return 'قبل '+min+' دقيقة';const h=Math.floor(min/60);if(h<24)return 'قبل '+h+' ساعة';return 'قبل '+Math.floor(h/24)+' يوم';}
+function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function render(){
+  const q=(document.getElementById('q').value||'').trim();
+  const fc=document.getElementById('fcat').value, fi=document.getElementById('fint').value, fs=document.getElementById('fst').value;
+  const rows=LEADS.filter(l=>{
+    if(fc&&l.category!==fc)return false;
+    if(fi&&l.intent!==fi)return false;
+    if(fs&&l.status!==fs)return false;
+    if(q&&!((l.text||'').includes(q)||(l.platform||'').includes(q)))return false;
+    return true;
+  });
+  const tb=document.getElementById('rows');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="9" class="empty">لا توجد نتائج مطابقة بعد — المحرك يفحص المصادر في كل دورة.</td></tr>';return;}
+  tb.innerHTML=rows.map((l,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><div class="src">${esc(l.platform)}</div></td>
+    <td><div class="txt">${esc(l.text)}</div></td>
+    <td><span class="pill ${catClass(l.category)}">${esc(l.category)}</span></td>
+    <td>${esc(l.intent)}</td>
+    <td><span class="pill ${prClass(l.priority)}">${l.priority}/9</span></td>
+    <td>${l.url?`<a class="link" href="${esc(l.url)}" target="_blank" rel="noopener">فتح</a>`:'—'}</td>
+    <td><span class="src">${ago(l.age_minutes)}</span></td>
+    <td><select class="st" data-id="${l.id}">${STATUSES.map(s=>`<option ${s===l.status?'selected':''}>${s}</option>`).join('')}</select></td>
+  </tr>`).join('');
+  tb.querySelectorAll('select.st').forEach(sel=>sel.addEventListener('change',async e=>{
+    const id=+e.target.dataset.id, status=e.target.value;
+    await fetch('api/status',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,status})});
+    const lead=LEADS.find(x=>x.id===id); if(lead)lead.status=status;
+  }));
+}
+
+async function tick(){
+  try{
+    const r=await fetch('api/state',{cache:'no-store'});
+    const d=await r.json();
+    LEADS=d.leads||[];
+    const st=d.state||{};
+    document.getElementById('total').textContent=d.counts.total;
+    document.getElementById('today').textContent=d.counts.today;
+    document.getElementById('runs').textContent=st.run_count||0;
+    document.getElementById('engine').textContent=st.running?'يفحص المصادر الآن…':'جاهز';
+    const last=st.last_run_at?new Date(st.last_run_at):null;
+    document.getElementById('lastRun').innerHTML=last?`${last.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} <small>${last.toLocaleDateString('ar-EG')}</small>`:'—';
+    if(st.next_run_at){
+      const secs=Math.max(0,Math.round(st.next_run_at-Date.now()/1000));
+      document.getElementById('nextRun').innerHTML=`${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')} <small>دقيقة</small>`;
+    }
+    // category filter options
+    const fcat=document.getElementById('fcat');
+    const cats=[...new Set(LEADS.map(l=>l.category))].sort();
+    const cur=fcat.value;
+    fcat.innerHTML='<option value="">كل التصنيفات</option>'+cats.map(c=>`<option ${c===cur?'selected':''}>${c}</option>`).join('');
+    // run log
+    const rl=document.getElementById('runlog');
+    if((d.runs||[]).length){
+      rl.innerHTML=d.runs.map(run=>{
+        const t=run.finished_at?new Date(run.finished_at):null;
+        return `<div class="runrow">
+          <div><b>${t?t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—'}</b></div>
+          <div>فُحص <b>${run.scanned}</b> عنصراً</div>
+          <div>مطابقات <b>${run.matched}</b></div>
+          <div>جديد <b>${run.added}</b></div>
+          <div>مستبعد <b>${run.excluded}</b> · ${Math.round((run.duration_ms||0)/1000)}ث</div>
+        </div>`;
+      }).join('');
+    }
+    render();
+  }catch(e){document.getElementById('engine').textContent='إعادة اتصال…';}
+}
+tick();setInterval(tick,20000);
+document.getElementById('q').addEventListener('input',render);
+['fcat','fint','fst'].forEach(id=>document.getElementById(id).addEventListener('change',render));
+</script>
+</body>
+</html>
