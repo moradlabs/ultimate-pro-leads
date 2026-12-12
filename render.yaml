@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: ultimate-pro-leads
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /healthz
+    envVars:
+      - key: INTERVAL_MINUTES
+        value: "5"
+      - key: PYTHONUNBUFFERED
+        value: "1"
