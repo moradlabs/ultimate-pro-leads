@@ -71,6 +71,8 @@ def index():
         statuses=STATUSES,
         keywords=config.KEYWORDS,
         channels=config.TELEGRAM_CHANNELS,
+        feeds=config.REQUEST_FEEDS,
+        listings=config.LISTING_SOURCES,
     )
 
 
@@ -88,7 +90,7 @@ def api_state():
             "interval_minutes": INTERVAL,
             "now": _now().isoformat(timespec="seconds"),
             "channels": len(config.TELEGRAM_CHANNELS),
-            "feeds": len(config.KEYWORDS),
+            "feeds": len(config.REQUEST_FEEDS),
         },
     })
 
