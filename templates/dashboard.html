@@ -40,7 +40,7 @@
   thead th{background:#eef3f9;color:#38506a;font-size:12.5px;font-weight:700;padding:11px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
   tbody td{padding:11px 10px;font-size:13px;border-bottom:1px solid #f0f4f8;vertical-align:top}
   tbody tr:hover{background:#fbfdff}
-  .txt{max-width:520px;line-height:1.65;white-space:pre-wrap}
+  .txt{max-width:520px;line-height:1.6;white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
   .c1{background:#e8f1fd;color:#1d4f91}.c2{background:#eaf7f1;color:#0f6b4f}.c3{background:#fdf3e3;color:#8a5a00}
   .c4{background:#f3ecfb;color:#5b2e91}.c5{background:#fdeaea;color:#a12a22}.c6{background:#eef1f4;color:#44586c}
@@ -132,6 +132,9 @@ let LEADS = [];
 
 function catClass(c){const m={'برامج محاسبية':'c1','مخزون ومستودعات':'c2','حاويات وشحن':'c3','مطاعم ونقاط بيع':'c4','ورش وصيانة':'c5','توريد أجهزة':'c6'};return m[c]||'c6';}
 function prClass(p){return p>=6?'p-high':(p>=3?'p-mid':'p-low');}
+function hhmm(d){return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function ddmm(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear();}
+function short(s,n){s=s||'';return s.length>n?s.slice(0,n).trim()+'…':s;}
 function ago(min){if(min===null||min===undefined)return '—';if(min<1)return 'الآن';if(min<60)return 'قبل '+min+' دقيقة';const h=Math.floor(min/60);if(h<24)return 'قبل '+h+' ساعة';return 'قبل '+Math.floor(h/24)+' يوم';}
 function esc(s){return (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 
@@ -150,7 +153,7 @@ function render(){
   tb.innerHTML=rows.map((l,i)=>`<tr>
     <td>${i+1}</td>
     <td><div class="src">${esc(l.platform)}</div></td>
-    <td><div class="txt">${esc(l.text)}</div></td>
+    <td><div class="txt" title="${esc(l.text)}">${esc(short(l.text,220))}</div></td>
     <td><span class="pill ${catClass(l.category)}">${esc(l.category)}</span></td>
     <td>${esc(l.intent)}</td>
     <td><span class="pill ${prClass(l.priority)}">${l.priority}/9</span></td>
@@ -176,7 +179,7 @@ async function tick(){
     document.getElementById('runs').textContent=st.run_count||0;
     document.getElementById('engine').textContent=st.running?'يفحص المصادر الآن…':'جاهز';
     const last=st.last_run_at?new Date(st.last_run_at):null;
-    document.getElementById('lastRun').innerHTML=last?`${last.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})} <small>${last.toLocaleDateString('ar-EG')}</small>`:'—';
+    document.getElementById('lastRun').innerHTML=last?`${hhmm(last)} <small>${ddmm(last)}</small>`:'—';
     if(st.next_run_at){
       const secs=Math.max(0,Math.round(st.next_run_at-Date.now()/1000));
       document.getElementById('nextRun').innerHTML=`${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')} <small>دقيقة</small>`;
@@ -192,7 +195,7 @@ async function tick(){
       rl.innerHTML=d.runs.map(run=>{
         const t=run.finished_at?new Date(run.finished_at):null;
         return `<div class="runrow">
-          <div><b>${t?t.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—'}</b></div>
+          <div><b>${t?hhmm(t)+':'+String(t.getSeconds()).padStart(2,'0'):'—'}</b></div>
           <div>فُحص <b>${run.scanned}</b> عنصراً</div>
           <div>مطابقات <b>${run.matched}</b></div>
           <div>جديد <b>${run.added}</b></div>
